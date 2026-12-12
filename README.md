@@ -1,26 +1,31 @@
 # RemoteBridge
 
-A lightweight native Win32 launcher for Desktop Commander Remote, written in Rust.
+RemoteBridge is a lightweight native Windows launcher for Desktop Commander Remote, written in Rust.
 
-## What it does
+## Features
 
-RemoteBridge replaces the original batch launcher with a native Windows desktop window.
+- Native Win32 window: no browser, WebView, Electron or Tauri.
+- Dark interface with native Windows controls.
+- Live process output in the application.
+- UTF-8 output decoding and UTF-16 Windows UI text.
+- Resizable output console.
 
-It runs the same command as `desktop-commander-remote.bat`:
+## What it launches
+
+The application runs the same command as the original batch file:
 
 ```bat
 npx @wonderwhy-er/desktop-commander@latest remote
 ```
 
-The application displays the process output directly in its window.
+The command environment is switched to UTF-8 before npm starts.
 
 ## Requirements
 
 - Windows 10 or later
 - Node.js and npm available in PATH
-- Rust toolchain to compile locally
 
-## Build
+## Build locally
 
 ```powershell
 cargo build --release
@@ -30,7 +35,7 @@ The executable is created at `target/release/remote-bridge.exe`.
 
 ## GitHub Actions
 
-Every push to `main` or `master` builds the Windows x64 release executable. Download it from the workflow run's Artifacts section.
+Pushes to `main` or `master` build a Windows x64 executable. Download the artifact from the corresponding GitHub Actions run.
 
 ## License
 
